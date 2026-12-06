@@ -1,0 +1,119 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ective-Gerät hinzufügen",
+        "description": "Wähle den Gerätetyp und den seriellen Adapter, an dem es hängt.",
+        "data": {
+          "device_type": "Gerätetyp",
+          "port": "Serieller Port",
+          "name": "Name"
+        },
+        "data_description": {
+          "device_type": "Der CSI-Wechselrichter hat keine Datenschnittstelle und braucht die Arduino-Bridge aus diesem Repository.",
+          "port": "Am besten einen Pfad unter /dev/serial/by-id wählen, der bleibt nach Neustarts gleich.",
+          "name": "Optionaler Name in Home Assistant."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Das Gerät antwortet nicht. Prüfe Port, Verkabelung und Gerätetyp.",
+      "not_found": "Der serielle Port existiert nicht.",
+      "unknown": "Unerwarteter Fehler, Details stehen im Log."
+    },
+    "abort": {
+      "already_configured": "Dieser serielle Port ist bereits eingerichtet."
+    }
+  },
+  "selector": {
+    "device_type": {
+      "options": {
+        "dsc": "DSC Solar-Laderegler",
+        "bb": "BB Ladebooster",
+        "csi_bridge": "CSI-Wechselrichter über Arduino-Bridge"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "battery_voltage": {
+        "name": "Spannung Bordbatterie"
+      },
+      "starter_battery_voltage": {
+        "name": "Spannung Starterbatterie"
+      },
+      "charging_current": {
+        "name": "Ladestrom"
+      },
+      "charging_power": {
+        "name": "Ladeleistung"
+      },
+      "pv_voltage": {
+        "name": "PV-Spannung"
+      },
+      "pv_power": {
+        "name": "PV-Leistung"
+      },
+      "charged_energy": {
+        "name": "Geladene Energie"
+      },
+      "load": {
+        "name": "Last"
+      },
+      "status_bits": {
+        "name": "Statusbits"
+      }
+    },
+    "binary_sensor": {
+      "inverter": {
+        "name": "Wechselrichter"
+      },
+      "bypass": {
+        "name": "Bypass"
+      },
+      "ac_in": {
+        "name": "AC-Eingang"
+      },
+      "ac_charge": {
+        "name": "AC-Laden"
+      },
+      "solar_charge": {
+        "name": "Solarladen"
+      },
+      "fault": {
+        "name": "Störung"
+      }
+    },
+    "select": {
+      "mode": {
+        "name": "Modus",
+        "state": {
+          "off": "Aus",
+          "ups": "UPS",
+          "eco": "ECO"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "communication_error": {
+      "message": "Kommunikation mit dem Gerät fehlgeschlagen: {error}"
+    },
+    "cannot_open": {
+      "message": "Serieller Port {port} kann nicht geöffnet werden"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "CSI-Bridge-Optionen",
+        "data": {
+          "restore_mode": "Modus nach Verbindungsaufbau wiederherstellen"
+        },
+        "data_description": {
+          "restore_mode": "Die meisten Arduinos starten neu, wenn der serielle Port geöffnet wird, und schalten damit den Wechselrichter aus. Wenn aktiviert, wird der zuletzt in Home Assistant gewählte Modus nach jedem Verbindungsaufbau erneut gesendet, und immer dann, wenn die Bridge einen anderen Modus meldet."
+        }
+      }
+    }
+  }
+}

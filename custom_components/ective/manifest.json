@@ -1,0 +1,16 @@
+{
+  "domain": "ective",
+  "name": "Ective",
+  "codeowners": [
+    "@schroeder-robert"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/schroeder-robert/ha-ective",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/schroeder-robert/ha-ective/issues",
+  "requirements": [
+    "pyserial-asyncio-fast>=0.11"
+  ],
+  "version": "1.0.0"
+}

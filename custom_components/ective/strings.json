@@ -1,0 +1,119 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add Ective device",
+        "description": "Select the device type and the serial adapter it is connected to.",
+        "data": {
+          "device_type": "Device type",
+          "port": "Serial port",
+          "name": "Name"
+        },
+        "data_description": {
+          "device_type": "The CSI inverter has no data port and needs the Arduino bridge from this repository.",
+          "port": "Prefer paths below /dev/serial/by-id, they stay stable across reboots.",
+          "name": "Optional name in Home Assistant."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "The device did not answer. Check the port, the wiring and the device type.",
+      "not_found": "The serial port does not exist.",
+      "unknown": "Unexpected error, see the log for details."
+    },
+    "abort": {
+      "already_configured": "This serial port is already configured."
+    }
+  },
+  "selector": {
+    "device_type": {
+      "options": {
+        "dsc": "DSC solar charge controller",
+        "bb": "BB battery-to-battery charger",
+        "csi_bridge": "CSI inverter via Arduino bridge"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "battery_voltage": {
+        "name": "Battery voltage"
+      },
+      "starter_battery_voltage": {
+        "name": "Starter battery voltage"
+      },
+      "charging_current": {
+        "name": "Charging current"
+      },
+      "charging_power": {
+        "name": "Charging power"
+      },
+      "pv_voltage": {
+        "name": "PV voltage"
+      },
+      "pv_power": {
+        "name": "PV power"
+      },
+      "charged_energy": {
+        "name": "Charged energy"
+      },
+      "load": {
+        "name": "Load"
+      },
+      "status_bits": {
+        "name": "Status bits"
+      }
+    },
+    "binary_sensor": {
+      "inverter": {
+        "name": "Inverter"
+      },
+      "bypass": {
+        "name": "Bypass"
+      },
+      "ac_in": {
+        "name": "AC input"
+      },
+      "ac_charge": {
+        "name": "AC charging"
+      },
+      "solar_charge": {
+        "name": "Solar charging"
+      },
+      "fault": {
+        "name": "Fault"
+      }
+    },
+    "select": {
+      "mode": {
+        "name": "Mode",
+        "state": {
+          "off": "Off",
+          "ups": "UPS",
+          "eco": "ECO"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "communication_error": {
+      "message": "Communication with the device failed: {error}"
+    },
+    "cannot_open": {
+      "message": "Cannot open serial port {port}"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "CSI bridge options",
+        "data": {
+          "restore_mode": "Restore mode after reconnect"
+        },
+        "data_description": {
+          "restore_mode": "Most Arduino boards reset when the serial port is opened, which switches the inverter off. If enabled, the last mode chosen in Home Assistant is sent again after every reconnect and whenever the bridge reports a different mode."
+        }
+      }
+    }
+  }
+}
